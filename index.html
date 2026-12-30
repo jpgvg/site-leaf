@@ -34,6 +34,94 @@ h1,h2,h3{margin:0;text-wrap:balance}
 .btn.pink{background:var(--pink);color:#fff}
 .bunting{height:64px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='64' viewBox='0 0 360 64'%3E%3Cpath d='M0 6 Q60 18 120 6 T240 6 T360 6' fill='none' stroke='%231A0A06' stroke-width='3'/%3E%3Cpath d='M10 10 L50 12 L28 54Z' fill='%23F70A5A' stroke='%231A0A06' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M70 14 L110 14 L90 54Z' fill='%23FFC300' stroke='%231A0A06' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M130 14 L170 12 L150 54Z' fill='%2302D524' stroke='%231A0A06' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M190 12 L230 10 L210 52Z' fill='%23FA7109' stroke='%231A0A06' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M250 10 L290 10 L270 52Z' fill='%23F70A5A' stroke='%231A0A06' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M310 10 L350 12 L330 54Z' fill='%23076E15' stroke='%231A0A06' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E") repeat-x top/360px 64px}
 .confetti{background-image:radial-gradient(circle,var(--pink) 0 5px,transparent 6px),radial-gradient(circle,var(--yellow) 0 4px,transparent 5px),radial-gradient(circle,var(--neon) 0 4px,transparent 5px),radial-gradient(circle,var(--orange) 0 3px,transparent 4px);background-size:170px 170px,230px 230px,200px 200px,140px 140px;background-position:10px 20px,90px 110px,150px 60px,40px 100px}
+
+/* Vetores (adesivos) e plantas nos cantos. Posições definidas por slot; os vetores trocam de lugar a cada visita. */
+:root{--gut:calc((100vw - 1120px)/2)}
+.vt{position:absolute;z-index:1;width:var(--vw,160px);height:var(--vh,160px);display:flex;align-items:var(--ay,center);justify-content:var(--ax,center);pointer-events:none}
+.vt img{max-width:100%;max-height:100%;width:auto;height:auto;transform:rotate(var(--r,0deg));filter:drop-shadow(4px 4px 0 rgba(26,10,6,.4))}
+.pl{position:absolute;z-index:0;pointer-events:none;max-width:none;height:auto;filter:drop-shadow(5px 5px 0 rgba(26,10,6,.28))}
+/* Página 1 */
+[data-vt=hero-bl]{left:56px;bottom:46px;--vw:150px;--vh:150px;--ax:flex-start;--ay:flex-end}
+[data-vt=hero-bl2]{left:224px;bottom:50px;--vw:130px;--vh:130px;--ax:flex-start;--ay:flex-end}
+[data-vt=hero-mr]{right:56px;top:300px;--vw:130px;--vh:140px;--ax:flex-end;--ay:flex-start}
+/* A festa */
+[data-vt=festa-tl]{top:34px;left:max(16px,calc(50% - 600px));--vw:min(190px,calc(50vw - 410px));--vh:190px;--ax:flex-start;--ay:flex-start}
+[data-vt=festa-tr-x]{top:34px;right:max(16px,calc(50% - 600px));--vw:min(190px,calc(50vw - 410px));--vh:190px;--ax:flex-end;--ay:flex-start}
+[data-vt=festa-bl]{bottom:40px;left:max(16px,calc(50% - 600px));--vw:min(190px,calc(50vw - 410px));--vh:190px;--ax:flex-start;--ay:flex-end}
+[data-vt=festa-br]{bottom:40px;right:max(16px,calc(50% - 600px));--vw:min(190px,calc(50vw - 410px));--vh:190px;--ax:flex-end;--ay:flex-end}
+.pl.festa-tl{left:-10px;top:-10px;width:min(130px,calc(var(--gut) - 50px))}
+.pl.festa-tr{right:-6px;top:-4px;width:min(170px,calc(var(--gut) - 30px))}
+.pl.festa-bl{left:-10px;bottom:-10px;width:min(110px,calc(var(--gut) - 50px))}
+.pl.festa-br{right:-10px;bottom:-10px;width:min(120px,calc(var(--gut) - 50px))}
+/* Setores */
+[data-vt=setores-tr]{top:28px;right:max(16px,calc(50% - 560px));--vw:170px;--vh:140px;--ax:flex-end;--ay:flex-start}
+[data-vt=setores-tr2]{top:34px;right:calc(max(16px,50% - 560px) + 180px);--vw:150px;--vh:120px;--ax:flex-end;--ay:flex-start}
+[data-vt=setores-bl]{bottom:10px;left:max(16px,calc(50% - 560px));--vw:150px;--vh:72px;--ax:flex-start;--ay:flex-end}
+[data-vt=setores-bl2]{bottom:10px;left:calc(max(16px,50% - 560px) + 160px);--vw:140px;--vh:72px;--ax:flex-start;--ay:flex-end}
+.pl.set-tl{left:-10px;top:-10px;width:min(170px,calc(var(--gut) - 10px))}
+.pl.set-bl{left:-8px;bottom:-8px;width:min(190px,calc(var(--gut) - 10px))}
+/* Dress code */
+[data-vt=dc-sol]{top:16px;right:max(16px,calc(50% - 560px));--vw:150px;--vh:140px;--ax:flex-end;--ay:flex-start}
+[data-vt=dc-lettering]{bottom:18px;right:max(16px,calc(50% - 560px));--vw:230px;--vh:100px;--ax:flex-end;--ay:flex-end}
+[data-vt=dc-spritz]{bottom:18px;right:calc(max(16px,50% - 560px) + 250px);--vw:64px;--vh:120px;--ax:flex-end;--ay:flex-end}
+.pl.btf-tl{left:-12px;top:-12px;width:min(230px,calc(var(--gut) + 110px))}
+.pl.btf-bl{left:-12px;bottom:-12px;width:min(200px,calc(var(--gut) + 100px));transform:scaleX(-1)}
+.pl.btf-br{right:-10px;bottom:-8px;width:min(190px,calc(var(--gut) - 4px));-webkit-mask-image:linear-gradient(to top,#000 70%,transparent 100%);mask-image:linear-gradient(to top,#000 70%,transparent 100%)}
+/* Pré-venda */
+[data-vt=pv-tr]{top:90px;right:10px;--vw:calc(var(--gut) - 26px);--vh:150px;--ax:flex-end;--ay:flex-start}
+[data-vt=pv-tr2]{top:270px;right:10px;--vw:calc(var(--gut) - 26px);--vh:140px;--ax:flex-end;--ay:flex-start}
+[data-vt=pv-br]{bottom:22px;right:max(16px,calc(50% - 560px));--vw:140px;--vh:150px;--ax:flex-end;--ay:flex-end}
+[data-vt=pv-br2]{bottom:22px;right:calc(max(16px,50% - 560px) + 150px);--vw:130px;--vh:140px;--ax:flex-end;--ay:flex-end}
+.pl.pv-tl{left:-16px;top:72px;width:min(120px,calc(var(--gut) + 6px))}
+.pl.pv-br{right:-10px;bottom:-10px;width:min(150px,calc(var(--gut) - 10px));transform:scaleX(-1)}
+/* Edições */
+[data-vt=ed-br]{bottom:14px;right:max(16px,calc(50% - 560px));--vw:190px;--vh:120px;--ax:flex-end;--ay:flex-end}
+[data-vt=ed-br2]{bottom:14px;right:calc(max(16px,50% - 560px) + 200px);--vw:160px;--vh:120px;--ax:flex-end;--ay:flex-end}
+[data-vt=ed-bm]{bottom:14px;right:calc(max(16px,50% - 560px) + 380px);--vw:150px;--vh:120px;--ax:flex-end;--ay:flex-end}
+.pl.ed-tr{right:-14px;top:-14px;width:min(210px,calc(50vw - 330px));transform:scaleX(-1)}
+.pl.ed-bl{left:-8px;bottom:-8px;width:min(190px,calc(var(--gut) - 10px))}
+.pl.ed-br2{right:-8px;bottom:-8px;width:min(150px,calc(var(--gut) - 10px))}
+/* Rodapé */
+[data-vt=foot-tl]{top:40px;left:max(16px,calc(50% - 560px));--vw:min(170px,calc(50vw - 245px));--vh:170px;--ax:flex-start;--ay:flex-start}
+[data-vt=foot-tr]{top:40px;right:max(16px,calc(50% - 560px));--vw:min(170px,calc(50vw - 245px));--vh:170px;--ax:flex-end;--ay:flex-start}
+[data-vt=foot-ml]{top:340px;left:calc(max(16px,50% - 560px) + 190px);--vw:130px;--vh:130px;--ax:flex-start;--ay:flex-start}
+.pl.ft-tl{left:-10px;top:-10px;width:min(170px,calc(var(--gut) - 10px))}
+.pl.ft-tr{right:-10px;top:-10px;width:min(170px,calc(var(--gut) - 10px));transform:scaleX(-1)}
+.pl.ft-bl{left:-8px;bottom:-8px;width:min(210px,calc(50vw - 270px))}
+.pl.ft-br{right:-8px;bottom:-8px;width:min(170px,calc(50vw - 290px));-webkit-mask-image:linear-gradient(to top,#000 70%,transparent 100%);mask-image:linear-gradient(to top,#000 70%,transparent 100%)}
+/* Ajustes da rodada 4 */
+[data-vt=pv-arara]{bottom:22px;right:max(16px,calc(50% - 560px));--vw:190px;--vh:140px;--ax:flex-end;--ay:flex-end}
+[data-vt=pv-pandeiro]{top:84px;right:max(16px,calc(50% - 560px));--vw:150px;--vh:130px;--ax:flex-end;--ay:flex-start}
+[data-vt=ed-arara]{bottom:14px;left:calc(max(16px,50% - 560px) + 320px);--vw:190px;--vh:120px;--ax:flex-start;--ay:flex-end}
+.pl.btf-tl{width:min(330px,calc(var(--gut) + 200px))}
+.pl.btf-bl{width:min(300px,calc(var(--gut) + 190px))}
+.pl.btf-tr{right:-8px;top:-8px;width:min(270px,calc(var(--gut) + 120px))}
+@media (min-width:1350px){[data-vt=dc-sol]{right:calc(max(16px,50% - 560px) + 130px)}}
+.pl.ft-bl{width:min(300px,calc(50vw - 230px))}
+.pl.ft-br{width:min(250px,calc(50vw - 295px))}
+.pl.ft-tl,.pl.ft-tr{width:min(170px,calc(var(--gut) - 10px))}
+@media (min-width:1001px){.ed h2{max-width:calc(100% - 200px)}}
+@media (min-width:1001px) and (max-width:1349px){[data-g],.pl.g,.pl.pv-tl{display:none}}
+@media (max-width:1349px){.pl.pv-tl{display:none}}
+@media (max-width:1299px){.pl.btf-br,[data-vt=hero-bl2],[data-vt=foot-ml]{display:none}}
+@media (max-width:1099px){[data-vt=hero-mr],[data-vt=pv-br2]{display:none}}
+@media (max-width:1000px){
+  .vt{--vw:64px;--vh:54px}
+  .vt[data-m=tl]{top:8px;left:10px;right:auto;bottom:auto;--ax:flex-start;--ay:flex-start}
+  .vt[data-m=tr]{top:8px;right:10px;left:auto;bottom:auto;--ax:flex-end;--ay:flex-start}
+  .vt[data-m=bl]{bottom:8px;left:10px;right:auto;top:auto;--ax:flex-start;--ay:flex-end}
+  .vt[data-m=br]{bottom:8px;right:10px;left:auto;top:auto;--ax:flex-end;--ay:flex-end}
+  .vt[data-m=bl2]{bottom:8px;left:84px;right:auto;top:auto;--ax:flex-start;--ay:flex-end}
+  .vt[data-m=br2]{bottom:8px;right:84px;left:auto;top:auto;--ax:flex-end;--ay:flex-end}
+  .vt[data-m][data-vt^=pv][data-m=tr],.vt[data-m][data-vt^=pv][data-m=tl]{top:72px}
+  [data-vt=ed-arara]{--vw:96px;--vh:58px}
+  [data-vt=pv-arara]{--vw:96px;--vh:58px}
+  .vt:not([data-m]){display:none}
+  [data-vt=dc-lettering]{--vw:130px;--vh:58px}
+  [data-vt=dc-spritz]{--vw:34px;--vh:72px}
+  .pl{display:none}
+  .pl.btf-tl{display:block;width:110px;left:-10px;top:-10px}
+}
 </style>
 </head>
 <body>
@@ -65,16 +153,17 @@ h1,h2,h3{margin:0;text-wrap:balance}
 .hero{position:relative;overflow:hidden;isolation:isolate;padding:0 0 56px;background:linear-gradient(180deg,#F70A5A 0%,#FB493B 26%,#FA7109 52%,#FFC300 80%,#B8C90B 100%)}
 .hero .leaf-tl{position:absolute;z-index:-1;top:0;left:0;width:min(560px,70vw);height:620px;background:url(monstera.jpg) left top/cover;-webkit-mask-image:radial-gradient(ellipse 85% 80% at 0 0,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 85% 80% at 0 0,#000 55%,transparent 100%)}
 .hero .palm{position:absolute;z-index:-1;width:min(380px,46vw);filter:drop-shadow(5px 5px 0 rgba(26,10,6,.55))}
-.hero .palm.r{right:-6px;top:-6px;transform:scaleX(-1)}
-.hero .palm.l{left:-6px;bottom:-6px;transform:scaleY(-1);width:min(340px,42vw)}
+.hero .palm.br{right:-6px;bottom:-6px;transform:rotate(180deg);width:min(340px,42vw)}
 .hero .sun{position:absolute;z-index:-1;right:4%;top:84px;width:min(190px,28vw);transform-origin:50% 50%;animation:spin 40s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .frame{position:absolute;z-index:0;inset:78px 14px 22px;border:14px solid var(--leaf);pointer-events:none;box-shadow:inset 0 0 0 3px var(--ink),0 0 0 3px var(--ink)}
 .frame::after{content:"";position:absolute;inset:-14px;border:14px dashed var(--neon);opacity:.95}
 .hero-in{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;padding:112px 0 28px}
-.hero .logo{width:min(560px,78vw);filter:drop-shadow(6px 6px 0 var(--ink))}
-.plate{display:inline-block;background:var(--pink);color:#fff;font:400 clamp(34px,7vw,60px)/1 var(--label);letter-spacing:.06em;text-transform:uppercase;padding:14px 34px 10px;border:3px solid var(--ink);border-radius:10px;box-shadow:0 0 0 5px var(--pink),0 0 0 8px var(--ink),8px 11px 0 8px var(--ink)}
-.where{font:400 clamp(22px,3.4vw,30px)/1.1 var(--label);letter-spacing:.2em;text-transform:uppercase;color:var(--ink);margin-top:10px}
+.hero .logo{width:min(400px,66vw);filter:drop-shadow(6px 6px 0 var(--ink))}
+.badge{display:inline-flex;flex-direction:column;align-items:stretch;gap:22px;margin-top:2px}
+.plate{display:block;text-align:center;background:var(--pink);color:#fff;font:400 clamp(26px,5vw,38px)/1 var(--label);letter-spacing:.06em;text-transform:uppercase;padding:10px 26px 7px;border:3px solid var(--ink);border-radius:8px;box-shadow:0 0 0 4px var(--pink),0 0 0 7px var(--ink),6px 9px 0 7px var(--ink)}
+.where{display:block;text-align:center;white-space:nowrap;font:400 18px/1 var(--label);letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.where span{display:inline-block;margin-right:-.2em}
 .tag{font:400 clamp(26px,5vw,44px)/1.05 var(--display);color:var(--ink);text-shadow:2px 2px 0 rgba(255,244,214,.7)}
 .cd{display:flex;gap:10px;justify-content:center;margin:8px 0 6px}
 .cd .c{background:var(--ink);color:#fff;border-radius:14px;padding:10px 12px 8px;min-width:76px;border:3px solid var(--ink);box-shadow:4px 4px 0 rgba(26,10,6,.35)}
@@ -86,7 +175,7 @@ h1,h2,h3{margin:0;text-wrap:balance}
 <section class="hero" id="topo">
   <div class="bunting" aria-hidden="true" style="position:absolute;inset:0 0 auto 0;z-index:3"></div>
   <div class="leaf-tl" aria-hidden="true"></div>
-  <img class="palm l" src="palma.png" alt="" aria-hidden="true">
+  <img class="palm br" src="palma.png" alt="" aria-hidden="true">
   <svg class="sun" viewBox="0 0 200 200" aria-hidden="true">
     <g fill="#FFC300" stroke="#1A0A06" stroke-width="5" stroke-linejoin="round">
       <path d="M100 4l14 30h-28zM100 196l-14-30h28zM4 100l30-14v28zM196 100l-30 14v-28zM32 32l32 10-10 22zM168 168l-32-10 10-22zM168 32l-10 32-22-10zM32 168l10-32 22 10z"/>
@@ -97,9 +186,8 @@ h1,h2,h3{margin:0;text-wrap:balance}
   </svg>
   <div class="frame" aria-hidden="true"></div>
   <div class="wrap hero-in">
-    <h1 style="line-height:0"><img class="logo" src="logo_leaf.png" alt="Leaf" width="560" height="159"></h1>
-    <div class="plate">13 · Fevereiro</div>
-    <div class="where">Carnaval · Uberlândia</div>
+    <h1 style="line-height:0"><img class="logo" src="logo_leaf.png" alt="Leaf" width="400" height="114"></h1>
+    <div class="badge"><div class="plate">13 · Fevereiro</div><div class="where"><span>Carnaval · Uberlândia</span></div></div>
     <p class="tag">Born to foliar</p>
     <div class="cd" data-cd role="timer" aria-label="Tempo restante para a festa"></div>
     <a class="btn" data-prevenda href="#pre-venda">Entrar na pré-venda</a>
@@ -126,24 +214,26 @@ h1,h2,h3{margin:0;text-wrap:balance}
 
 <!-- A festa -->
 <style>
-.festa{background:var(--pink);color:#fff;padding:84px 0 90px;position:relative;overflow:hidden}
-.festa .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.festa{background:#055A12;color:#fff;padding:84px 0 90px;position:relative;overflow:hidden}
+.festa .grid{display:block;width:min(760px,100% - 32px);text-align:center}
 .festa h2{font:400 clamp(34px,5.4vw,60px)/1.05 var(--display);color:var(--yellow);text-shadow:3px 3px 0 var(--ink);margin:10px 0 22px}
-.festa p{max-width:56ch;margin:0 0 16px;font-size:18px}
+.festa p{max-width:56ch;margin:0 auto 16px;font-size:18px}
 .festa .eyebrow{color:var(--cream)}
 .nums{display:grid;grid-template-columns:auto 1fr 1fr;gap:12px;margin-top:30px}
 .nums div{background:var(--cream);color:var(--ink);border:3px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);padding:12px 12px 10px;text-align:center}
 .nums b{display:block;font:400 clamp(24px,3.2vw,36px)/1 var(--label);color:var(--pink);overflow-wrap:anywhere}
 .nums span{font:400 18px/1.1 var(--label);letter-spacing:.1em;text-transform:uppercase}
 .nums .dt{display:flex;align-items:center;justify-content:center}.nums .dt b{font-size:clamp(28px,3.8vw,40px);white-space:nowrap;overflow-wrap:normal}
-.collage{position:relative;justify-self:center;width:min(380px,100%)}
-.collage img{border:4px solid var(--ink);border-radius:6px;box-shadow:10px 10px 0 var(--ink);transform:rotate(3deg)}
-.collage::before{content:"";position:absolute;width:110px;height:34px;background:rgba(255,195,0,.9);border:2px solid var(--ink);top:-16px;left:30px;transform:rotate(-6deg);z-index:2}
-.collage .stamp{position:absolute;right:-14px;bottom:26px;z-index:2;background:var(--neon);color:var(--ink);font:400 26px/1 var(--label);letter-spacing:.08em;padding:10px 14px 8px;border:3px solid var(--ink);border-radius:8px;transform:rotate(-8deg);box-shadow:4px 4px 0 var(--ink)}
-@media (max-width:820px){.festa .grid{grid-template-columns:1fr;gap:44px}.nums b{font-size:28px}.nums .dt b{font-size:36px}}
+@media (max-width:820px){.nums b{font-size:28px}.nums .dt b{font-size:36px}}
 @media (max-width:560px){.nums{grid-template-columns:1fr 1fr}.nums .dt{grid-column:1/-1}}
 </style>
 <section class="festa" id="festa">
+  <img class="pl g festa-tl" src="plantas/folhagem-canto.webp" alt="" aria-hidden="true" width="607" height="609" loading="lazy">
+  <img class="pl g festa-tr" src="plantas/cipo.webp" alt="" aria-hidden="true" width="726" height="336" loading="lazy">
+  <img class="pl g festa-bl" src="plantas/folha-banana.webp" alt="" aria-hidden="true" width="397" height="728" loading="lazy">
+  <img class="pl g festa-br" src="plantas/palma-leque.webp" alt="" aria-hidden="true" width="674" height="819" loading="lazy">
+  <span class="vt" data-fixed data-vt="festa-tl" data-m="tl" style="--r:-6deg" aria-hidden="true"><img src="vetores/cervejas.webp" alt="" width="420" height="387" loading="lazy"></span>
+  <span class="vt" data-vt="festa-br" data-m="br" aria-hidden="true"></span>
   <div class="confetti" aria-hidden="true" style="position:absolute;inset:0;opacity:.55"></div>
   <div class="wrap grid" style="position:relative">
     <div>
@@ -157,10 +247,6 @@ h1,h2,h3{margin:0;text-wrap:balance}
         <div><b>Uberlândia</b><span>Minas Gerais</span></div>
       </div>
     </div>
-    <figure class="collage" style="margin:0">
-      <img src="brasilidades.jpg" alt="Colagem com caixas de cerveja, caju, bananas, calçadão e a palavra Samba" width="380" height="676" loading="lazy">
-      <figcaption class="stamp">Brasilidades</figcaption>
-    </figure>
   </div>
 </section>
 
@@ -182,6 +268,10 @@ h1,h2,h3{margin:0;text-wrap:balance}
 @media (max-width:820px){.cards{grid-template-columns:1fr}}
 </style>
 <section class="setores" id="setores">
+  <img class="pl g set-tl" src="plantas/folhagem-canto.webp" alt="" aria-hidden="true" width="607" height="609" loading="lazy">
+  <img class="pl g set-bl" src="plantas/palmeira.webp" alt="" aria-hidden="true" width="614" height="900" loading="lazy">
+  <span class="vt" data-vt="setores-tr" data-m="tr" aria-hidden="true"></span>
+  <span class="vt" data-vt="setores-tr2" data-m="tl" aria-hidden="true"></span>
   <img class="palm2" src="palma.png" alt="" aria-hidden="true" loading="lazy">
   <div class="wrap" style="position:relative">
     <div class="eyebrow">Escolha o seu lugar</div>
@@ -196,18 +286,26 @@ h1,h2,h3{margin:0;text-wrap:balance}
 
 <!-- Born to foliar -->
 <style>
-.btf{background:var(--leaf);color:#fff;padding:90px 0;position:relative;overflow:hidden}
+.btf{background:var(--cream);color:var(--ink);padding:96px 0 140px;position:relative;overflow:hidden}
+.btf .wrap{position:relative}
 .btf .grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
-.btf img{border:4px solid var(--ink);border-radius:6px;box-shadow:10px 10px 0 var(--ink);transform:rotate(-3deg);width:min(420px,100%);justify-self:center}
-.btf h2{font:400 clamp(38px,6vw,70px)/1 var(--display);color:var(--neon);text-shadow:3px 3px 0 var(--ink);margin:8px 0 20px}
+.btf .grid>img{border:4px solid var(--ink);border-radius:6px;box-shadow:10px 10px 0 var(--ink);transform:rotate(-3deg);width:min(420px,100%);justify-self:center}
+.btf h2{font:400 clamp(38px,6vw,70px)/1 var(--display);color:var(--pink);text-shadow:3px 3px 0 var(--ink);margin:8px 0 20px}
 .btf p{max-width:52ch;font-size:18px;margin:0 0 14px}
 @media (max-width:820px){.btf .grid{grid-template-columns:1fr}}
 </style>
 <section class="btf">
+  <img class="pl btf-tl" src="plantas/folhagem-canto.webp" alt="" aria-hidden="true" width="607" height="609" loading="lazy">
+  <img class="pl btf-br" src="plantas/bananeira.webp" alt="" aria-hidden="true" width="403" height="900" loading="lazy">
+  <img class="pl g btf-tr" src="plantas/cipo.webp" alt="" aria-hidden="true" width="726" height="336" loading="lazy">
+  <img class="pl btf-bl" src="plantas/palma-leque.webp" alt="" aria-hidden="true" width="674" height="819" loading="lazy">
+  <span class="vt" data-fixed data-vt="dc-sol" data-m="tr" style="--r:0deg" aria-hidden="true"><img src="vetores/dc-sol.webp" alt="" width="420" height="391" loading="lazy"></span>
+  <span class="vt" data-fixed data-vt="dc-lettering" data-m="bl" style="--r:-3deg" aria-hidden="true"><img src="vetores/dc-made-in-brazil.webp" alt="" width="560" height="254" loading="lazy"></span>
+  <span class="vt" data-fixed data-vt="dc-spritz" data-m="br" style="--r:6deg" aria-hidden="true"><img src="vetores/dc-spritz.webp" alt="" width="235" height="520" loading="lazy"></span>
   <div class="wrap grid">
     <img src="born_to_foliar.jpg" alt="Arte psicodélica nas cores da Leaf com o texto Born to foliar" width="420" height="525">
     <div>
-      <div class="eyebrow" style="color:var(--yellow)">Dress code</div>
+      <div class="eyebrow" style="color:var(--leaf)">Dress code</div>
       <h2>Summer Leaf</h2>
       <p>Não é fantasia. É o seu melhor look de verão: tecido leve, cores claras e um toque de brilho.</p>
       <p><b>Elas:</b> crochê, biquínis, saias e shorts leves, em branco, areia, verde e dourado, com muito brilho.</p>
@@ -235,6 +333,10 @@ h1,h2,h3{margin:0;text-wrap:balance}
 </style>
 <section class="pv" id="pre-venda">
   <div class="bunting" aria-hidden="true"></div>
+  <img class="pl pv-tl" src="plantas/trepadeira.webp" alt="" aria-hidden="true" width="238" height="900" loading="lazy">
+  <img class="pl g pv-br" src="plantas/folha-banana.webp" alt="" aria-hidden="true" width="397" height="728" loading="lazy">
+  <span class="vt" data-fixed data-vt="pv-arara" data-m="br" style="--r:-4deg" aria-hidden="true"><img src="vetores/arara-brasil.webp" alt="" width="480" height="344" loading="lazy"></span>
+  <span class="vt" data-fixed data-vt="pv-pandeiro" data-m="tr" style="--r:8deg" aria-hidden="true"><img src="vetores/pandeiro.webp" alt="" width="480" height="371" loading="lazy"></span>
   <img class="leaf-l" src="palma.png" alt="" aria-hidden="true" loading="lazy">
   <div class="wrap in">
     <div class="eyebrow">Pré-venda</div>
@@ -251,12 +353,13 @@ h1,h2,h3{margin:0;text-wrap:balance}
 
 <!-- Edições anteriores -->
 <style>
-.ed{background:var(--cream);padding:84px 0 90px}
+.ed{background:var(--ink);color:var(--cream);padding:84px 0 90px;position:relative;overflow:hidden}
+.ed .wrap{position:relative}
 .ed h2{font:400 clamp(34px,5.4vw,60px)/1.05 var(--display);margin:6px 0 10px}
 .ed .sub{max-width:58ch;margin:0 0 30px}
 .rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 26px;scrollbar-width:thin;scrollbar-color:var(--pink) transparent}
 .rail > *{flex:0 0 min(300px,78vw);min-width:0;scroll-snap-align:start}
-.ph{aspect-ratio:4/5;border:3px solid var(--ink);border-radius:14px;box-shadow:6px 6px 0 var(--ink);overflow:hidden;position:relative;background:var(--pink)}
+.ph{aspect-ratio:4/5;border:3px solid var(--cream);border-radius:14px;box-shadow:6px 6px 0 var(--pink);overflow:hidden;position:relative;background:var(--pink)}
 .ph img{width:100%;height:100%;object-fit:cover}
 .ph.empty{display:flex;align-items:flex-end;padding:16px;color:#fff;font:400 24px/1.05 var(--label);letter-spacing:.08em;text-transform:uppercase}
 .ph.empty:nth-child(4n+1){background:linear-gradient(160deg,var(--pink),var(--orange))}
@@ -266,10 +369,13 @@ h1,h2,h3{margin:0;text-wrap:balance}
 .ph.empty::before{content:"";position:absolute;inset:0;background:url(palma.png) right -30px top -10px/70% no-repeat;opacity:.5;transform:scaleX(-1)}
 .ph.empty span{position:relative}
 .rbtn{display:flex;gap:10px;margin-top:6px}
-.rbtn button{width:52px;height:52px;border-radius:50%;background:var(--yellow);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font:400 26px/1 var(--label);cursor:pointer}
+.rbtn button{width:52px;height:52px;border-radius:50%;background:var(--yellow);border:3px solid var(--cream);box-shadow:3px 3px 0 var(--pink);color:var(--ink);font:400 26px/1 var(--label);cursor:pointer}
 .rbtn button:hover{background:var(--neon)}
 </style>
 <section class="ed" id="edicoes">
+  <img class="pl ed-tr" src="plantas/folhagem-canto.webp" alt="" aria-hidden="true" width="607" height="609" loading="lazy">
+  <img class="pl g ed-bl" src="plantas/palmeira.webp" alt="" aria-hidden="true" width="614" height="900" loading="lazy">
+  <img class="pl g ed-br2" src="plantas/palma-leque.webp" alt="" aria-hidden="true" width="674" height="819" loading="lazy">
   <div class="wrap">
     <div class="eyebrow" style="color:var(--pink)">Quem já viveu, sabe</div>
     <h2>Alguns dos últimos eventos da IDKW 360°</h2>
@@ -281,7 +387,8 @@ h1,h2,h3{margin:0;text-wrap:balance}
 
 <!-- Rodapé -->
 <style>
-footer{background:var(--ink);color:var(--cream);padding:70px 0 40px;text-align:center;position:relative;overflow:hidden}
+footer{background:var(--ink);color:var(--cream);padding:70px 0 40px;text-align:center;position:relative;overflow:hidden;border-top:3px dashed rgba(255,244,214,.28)}
+footer .wrap{position:relative}
 footer .logo{width:min(340px,70vw);margin:0 auto 22px;filter:drop-shadow(4px 4px 0 rgba(255,244,214,.14))}
 footer p.d{max-width:50ch;margin:0 auto 28px;font-size:17px}
 footer .cd .c{background:#2b1a14;border-color:var(--cream);box-shadow:none}
@@ -291,6 +398,13 @@ footer .meta a{text-decoration:underline;text-underline-offset:3px}
 footer .pw{font:400 20px/1 var(--label);letter-spacing:.22em;color:var(--yellow);margin-top:26px}
 </style>
 <footer>
+  <img class="pl ft-bl" src="plantas/palmeira.webp" alt="" aria-hidden="true" width="614" height="900" loading="lazy">
+  <img class="pl ft-br" src="plantas/bananeira.webp" alt="" aria-hidden="true" width="403" height="900" loading="lazy">
+  <img class="pl g ft-tl" src="plantas/folhagem-canto.webp" alt="" aria-hidden="true" width="607" height="609" loading="lazy">
+  <img class="pl g ft-tr" src="plantas/folhagem-canto.webp" alt="" aria-hidden="true" width="607" height="609" loading="lazy">
+  <span class="vt" data-vt="foot-tl" data-m="tl" aria-hidden="true"></span>
+  <span class="vt" data-fixed data-vt="foot-tr" data-m="tr" style="--r:6deg" aria-hidden="true"><img src="vetores/cervejas.webp" alt="" width="420" height="387" loading="lazy"></span>
+  <span class="vt" data-vt="foot-ml" aria-hidden="true"></span>
   <div class="wrap">
     <img class="logo" src="logo_leaf.png" alt="Leaf" width="340" height="97" loading="lazy">
     <p class="d">A festa em que a natureza, as brasilidades e o funk viram cenografia, pista e atração. Sábado, 13 de fevereiro, em Uberlândia.</p>
@@ -397,6 +511,7 @@ var LEAF = {
     {src:'fotos/mais-11.jpg', alt:'Camiseta da Festa Bueno com o texto I\'m addicted to Bueno parties'},
     {src:'fotos/mais-12.jpg', alt:'DJ de óculos escuros sob luz azul-turquesa'}
   ],
+  vetores: ['vetores/caipirinha.webp','vetores/limoes.webp','vetores/calor.webp','vetores/caramelo.webp','vetores/floripa.webp','vetores/postal-brazil.webp','vetores/deus-brasileiro.webp','vetores/made-in-brazil.webp','vetores/selo-brasil.webp','vetores/croche-brasil.webp'],
   legendasGaleria: ['Leaf 2024','Leaf 2025','Edição anterior','IDKW 360°','Pista','Backstage','Lounge','Frontstage']
 };
 
@@ -491,6 +606,44 @@ var LEAF = {
     });
   }
   render(); setInterval(render,1000);
+
+
+  // Vetores nos cantos: ordem e inclinação aleatórias a cada visita (não repete na mesma seção; a página 1 nunca mostra a caipirinha)
+  function embaralha(l){l=l.slice();for(var a=l.length-1;a>0;a--){var b=Math.floor(Math.random()*(a+1)),t=l[a];l[a]=l[b];l[b]=t;}return l;}
+  var fila=embaralha(LEAF.vetores),usados=[];
+  function proximo(sec,hero){
+    for(var tent=0;tent<2;tent++){
+      for(var i=0;i<fila.length;i++){
+        var v=fila[i];
+        if((usados[sec]||[]).indexOf(v)>=0)continue;
+        if(hero&&v.indexOf('caipirinha')>=0)continue;
+        fila.splice(i,1);return v;
+      }
+      fila=embaralha(LEAF.vetores);
+    }
+    return LEAF.vetores[0];
+  }
+  var secoes=[].slice.call(document.querySelectorAll('section,footer'));
+  [].forEach.call(document.querySelectorAll('.vt:not([data-fixed])'),function(el){
+    var sec=el.closest('section,footer'),k=secoes.indexOf(sec);
+    var v=proximo(k,sec&&sec.classList.contains('hero'));
+    (usados[k]=usados[k]||[]).push(v);
+    var im=new Image();im.alt='';im.decoding='async';im.loading='lazy';im.src=v;
+    el.style.setProperty('--r',((Math.random()<.5?-1:1)*(3+Math.random()*5)).toFixed(1)+'deg');
+    el.appendChild(im);
+  });
+
+  // Faixa "Carnaval · Uberlândia" com a mesma largura do retângulo da data
+  var plate=document.querySelector('.plate'),where=document.querySelector('.where');
+  function fitWhere(){
+    if(!plate||!where)return;
+    where.style.fontSize='20px';
+    var w=where.firstElementChild.getBoundingClientRect().width;
+    var k=w/20-0.2;
+    if(k>0)where.style.fontSize=Math.max(11,Math.min(40,plate.offsetWidth/k))+'px';
+  }
+  fitWhere();window.addEventListener('resize',fitWhere);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitWhere);
 
   // Galeria
   var rail=document.getElementById('rail');
